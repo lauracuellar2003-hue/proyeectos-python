@@ -1,0 +1,60 @@
+#laura valentina cuellar florez
+#Grupo_753
+#Ingenieria de sistemas
+#Zona sur
+# Función para calcular el total de horas semanales de 4 colaboradores
+def calcular_total(horas):
+    return sum(horas)
+
+# Función para clasificar la jornada laboral
+def clasificar_jornada(total_horas):
+    if total_horas > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+recursos = []
+
+# Registrar 4 recursos
+for i in range(4):
+    print(f"\n--- Recurso {i + 1} ---")
+
+    nombre = input("Ingrese el nombre del recurso: ")
+
+    lunes = float(input("Horas del lunes: "))
+    martes = float(input("Horas del martes: "))
+    miercoles = float(input("Horas del miércoles: "))
+    jueves = float(input("Horas del jueves: "))
+    viernes = float(input("Horas del viernes: "))
+    sabado = float(input("Horas del sábado: "))
+
+    recursos.append([
+        nombre,
+        lunes,
+        martes,
+        miercoles,
+        jueves,
+        viernes,
+        sabado
+    ])
+
+print("\nREPORTE DE HORAS SEMANALES")
+print("=" * 45)
+
+for recurso in recursos:
+    nombre = recurso[0]
+    horas = recurso[1:]
+
+    total = calcular_total(horas)
+    clasificacion = clasificar_jornada(total)
+
+    print(f"\nNombre: {nombre}")
+    print(f"Lunes: {recurso[1]} horas")
+    print(f"Martes: {recurso[2]} horas")
+    print(f"Miércoles: {recurso[3]} horas")
+    print(f"Jueves: {recurso[4]} horas")
+    print(f"Viernes: {recurso[5]} horas")
+    print(f"Sábado: {recurso[6]} horas")
+    print(f"Total semanal: {total} horas")
+    print(f"Clasificación: {clasificacion}")
+    print("-" * 45)
